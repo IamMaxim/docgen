@@ -12,6 +12,21 @@ This file covers both packages in the monorepo:
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-06-04
+
+### Fixed
+
+#### `@iammaxim/docgen`
+
+- Code fences containing backslashes now render correctly. mdsvex wraps
+  highlighted code in a `{@html `...`}` template literal without escaping
+  bare backslashes, so fences with escaped shell quotes (`echo "a \"b\""`),
+  `sed`/regex back-references (`s/\(x\)/\1/`), regex classes (`\d`), or
+  Windows paths either failed to compile ("Bad escape sequence in untagged
+  template literal") or silently dropped their backslashes. `buildMdsvexConfig`
+  now sets `highlight: { optimise: false }`, keeping the default Prism
+  highlighter while avoiding the template-literal wrapper (mdsvex #492).
+
 ## [0.1.5] - 2026-05-29
 
 ### Added
@@ -174,7 +189,9 @@ Initial public release.
   - `minimal` — bare scaffolding (configs + empty `docs/`).
   - `starter` — minimal plus sample documents and a richer homepage.
 
-[Unreleased]: https://github.com/iammaxim/docgen/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/iammaxim/docgen/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/iammaxim/docgen/compare/v0.1.5...v0.1.6
+[0.1.5]: https://github.com/iammaxim/docgen/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/iammaxim/docgen/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/iammaxim/docgen/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/iammaxim/docgen/compare/v0.1.1...v0.1.2

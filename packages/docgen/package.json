@@ -1,6 +1,6 @@
 {
   "name": "@iammaxim/docgen",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Reusable SvelteKit wiki: mdsvex reader + diff timeline + dev editor.",
   "type": "module",
   "license": "MIT",

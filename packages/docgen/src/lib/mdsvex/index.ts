@@ -56,5 +56,14 @@ export const buildMdsvexConfig = (opts: BuildMdsvexOptions) => ({
 		...(opts.extraRehypePlugins ?? [])
 	],
 	layout: { _: opts.layout },
-	smartypants: { dashes: 'oldschool', quotes: false }
+	smartypants: { dashes: 'oldschool', quotes: false },
+	// Emit highlighted code as plain HTML rather than mdsvex's default
+	// `{@html `...`}` wrapper. That wrapper is a JS template literal, and
+	// mdsvex does not escape bare backslashes inside it — so code fences
+	// containing backslashes (e.g. `sed 's/\(x\)/\1/'`, escaped shell quotes,
+	// Windows paths) either fail to compile ("Bad escape sequence in untagged
+	// template literal") or silently lose their backslashes. Disabling
+	// `optimise` keeps the default Prism highlighter while routing through the
+	// non-template-literal output path, where backslashes are literal text.
+	highlight: { optimise: false }
 });
